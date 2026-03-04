@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mariners Church · Annapolis, MD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1A2E4A;
+  --navy2:#243B5E;
+  --navy3:#0F1E33;
+  --cream:#F7F2E8;
+  --cream2:#EDE5D0;
+  --gold:#C4872A;
+  --gold2:#E0A040;
+  --coral:#D97B5A;
+  --sky:#8BAEC8;
+  --sky2:#B8D0E0;
+  --warm:#6B5E50;
+  --text:#2C2218;
+  --muted:#8A7E72;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden;}
+
+/* ── SCROLLBAR ─────────────────────────────── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--cream2);}
+::-webkit-scrollbar-thumb{background:var(--sky);border-radius:3px;}
+
+/* ── NAV ───────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:72px;
+  background:rgba(26,46,74,0.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  transition:all 0.3s ease;
+}
+#nav.scrolled{height:60px;background:rgba(15,30,51,0.98);}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-mark{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;color:#fff;letter-spacing:0.02em;}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:14px;font-weight:400;letter-spacing:0.04em;transition:color 0.2s;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{
+  background:var(--gold);color:#fff;border:none;
+  padding:10px 22px;border-radius:6px;font-size:13px;font-weight:600;
+  cursor:pointer;text-decoration:none;letter-spacing:0.04em;
+  transition:all 0.2s;
+}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;transition:all 0.3s;}
+
+/* ── HERO ───────────────────────────────────── */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;
+  background:var(--navy3);
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(139,174,200,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(196,135,42,0.08) 0%, transparent 50%),
+    linear-gradient(160deg, #0F1E33 0%, #1A2E4A 50%, #162640 100%);
+}
+/* Wave SVG bottom */
+.hero-wave{position:absolute;bottom:-2px;left:0;right:0;width:100%;}
+/* Horizon line */
+.hero-horizon{
+  position:absolute;bottom:22%;left:0;right:0;
+  height:1px;background:rgba(139,174,200,0.15);
+}
+/* Subtle water ripple lines */
+.ripple{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(139,174,200,0.08);
+  animation:ripple-out 8s linear infinite;
+}
+.ripple:nth-child(1){width:600px;height:600px;bottom:-200px;right:-100px;animation-delay:0s;}
+.ripple:nth-child(2){width:900px;height:900px;bottom:-350px;right:-250px;animation-delay:2s;}
+.ripple:nth-child(3){width:1200px;height:1200px;bottom:-500px;right:-400px;animation-delay:4s;}
+@keyframes ripple-out{0%{opacity:0.6;}100%{opacity:0.08;}}
+
+.hero-content{position:relative;z-index:2;padding:120px 10% 80px;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:7px 16px;border-radius:30px;
+  border:1px solid rgba(196,135,42,0.35);
+  background:rgba(196,135,42,0.1);
+  margin-bottom:28px;
+}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero-eyebrow-text{font-size:11px;font-weight:600;letter-spacing:0.2em;color:var(--gold2);text-transform:uppercase;}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,6vw,84px);
+  font-weight:400;
+  line-height:1.1;
+  color:#fff;
+  max-width:700px;
+  margin-bottom:24px;
+}
+.hero-h1 em{font-style:italic;color:var(--sky2);}
+.hero-sub{
+  font-size:clamp(15px,1.8vw,19px);
+  font-weight:300;
+  color:rgba(255,255,255,0.65);
+  max-width:480px;
+  line-height:1.7;
+  margin-bottom:40px;
+}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:#fff;
+  padding:14px 28px;border-radius:6px;
+  font-size:15px;font-weight:600;text-decoration:none;
+  transition:all 0.2s;letter-spacing:0.03em;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,135,42,0.35);}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);
+  padding:14px 28px;border-radius:6px;
+  font-size:15px;font-weight:400;text-decoration:none;
+  transition:all 0.2s;background:transparent;
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.5);}
+/* Service chips on hero */
+.hero-times{
+  position:absolute;right:8%;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:14px;
+  z-index:2;
+}
+.time-card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(8px);
+  border-radius:12px;
+  padding:18px 24px;
+  text-align:center;
+  min-width:200px;
+  transition:all 0.2s;
+}
+.time-card:hover{background:rgba(255,255,255,0.1);transform:translateX(-4px);}
+.time-day{font-size:10px;font-weight:600;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.time-hour{font-family:'Playfair Display',serif;font-size:26px;color:#fff;line-height:1;}
+.time-label{font-size:11px;color:rgba(255,255,255,0.45);margin-top:4px;}
+
+/* ── SECTION SHARED ─────────────────────────── */
+section{padding:90px 10%;}
+.section-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.section-h2{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,48px);font-weight:400;color:var(--navy);line-height:1.2;margin-bottom:16px;}
+.section-h2 em{font-style:italic;color:var(--coral);}
+.section-sub{font-size:16px;font-weight:300;color:var(--muted);line-height:1.7;max-width:560px;margin-bottom:48px;}
+.rule-gold{width:48px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:24px;}
+
+/* ── ABOUT ──────────────────────────────────── */
+#about{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img{
+  width:100%;aspect-ratio:4/5;
+  background:linear-gradient(160deg,var(--sky) 0%,var(--navy2) 100%);
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+}
+/* Chesapeake Bay illustration */
+.about-img::before{
+  content:'⚓';
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:120px;opacity:0.08;color:#fff;
+}
+.about-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,46,74,0.6) 0%,transparent 50%);
+}
+.about-badge{
+  position:absolute;bottom:24px;left:24px;
+  background:var(--gold);color:#fff;
+  padding:14px 20px;border-radius:8px;z-index:2;
+}
+.about-badge-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:400;line-height:1;}
+.about-badge-label{font-size:11px;font-weight:600;letter-spacing:0.1em;opacity:0.85;margin-top:2px;}
+.about-content{}
+.about-p{font-size:16px;font-weight:300;color:var(--warm);line-height:1.8;margin-bottom:20px;}
+.about-pillars{display:flex;flex-direction:column;gap:14px;margin-top:32px;}
+.about-pillar{display:flex;gap:16px;align-items:flex-start;}
+.pillar-icon{
+  width:40px;height:40px;border-radius:8px;
+  background:rgba(196,135,42,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.pillar-text h4{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.pillar-text p{font-size:13px;color:var(--muted);line-height:1.5;}
+
+/* ── SERMONS ─────────────────────────────────── */
+#sermons{background:var(--navy);padding:90px 10%;}
+#sermons .section-h2{color:#fff;}
+#sermons .section-sub{color:rgba(255,255,255,0.55);}
+.series-banner{
+  background:linear-gradient(135deg,var(--navy2),#2A3F5E);
+  border:1px solid rgba(139,174,200,0.15);
+  border-radius:12px;
+  padding:32px 40px;
+  margin-bottom:40px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;
+}
+.series-tag{font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+.series-title{font-family:'Playfair Display',serif;font-size:28px;color:#fff;margin-bottom:6px;}
+.series-sub{font-size:14px;color:rgba(255,255,255,0.5);}
+.series-cta{
+  background:var(--gold);color:#fff;
+  padding:12px 24px;border-radius:6px;
+  font-size:13px;font-weight:600;text-decoration:none;
+  white-space:nowrap;transition:all 0.2s;flex-shrink:0;
+}
+.series-cta:hover{background:var(--gold2);}
+.sermons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.sermon-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:10px;overflow:hidden;
+  transition:all 0.25s;cursor:pointer;
+}
+.sermon-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-4px);border-color:rgba(139,174,200,0.2);}
+.sermon-thumb{
+  aspect-ratio:16/9;
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;position:relative;
+}
+.s1{background:linear-gradient(135deg,#1E3A5A,#2D5A8C);}
+.s2{background:linear-gradient(135deg,#2A1E3A,#5A3D7A);}
+.s3{background:linear-gradient(135deg,#1E3A2A,#3A6A4A);}
+.play-btn{
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);
+  border:2px solid rgba(255,255,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all 0.2s;
+}
+.sermon-card:hover .play-btn{background:rgba(196,135,42,0.7);border-color:var(--gold);}
+.sermon-body{padding:18px 20px;}
+.sermon-series{font-size:10px;font-weight:700;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.sermon-title{font-family:'Playfair Display',serif;font-size:17px;color:#fff;margin-bottom:6px;line-height:1.3;}
+.sermon-meta{font-size:12px;color:rgba(255,255,255,0.35);}
+
+/* ── MINISTRIES ──────────────────────────────── */
+#ministries{background:var(--cream);}
+.ministries-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.min-card{
+  border-radius:12px;overflow:hidden;
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.06);
+  transition:all 0.25s;cursor:pointer;
+}
+.min-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(26,46,74,0.12);}
+.min-card-header{
+  padding:28px 28px 20px;
+  display:flex;align-items:flex-start;justify-content:space-between;
+}
+.min-icon{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.ic-blue{background:rgba(26,46,74,0.08);}
+.ic-gold{background:rgba(196,135,42,0.1);}
+.ic-coral{background:rgba(217,123,90,0.1);}
+.ic-sky{background:rgba(139,174,200,0.15);}
+.ic-green{background:rgba(80,140,100,0.1);}
+.ic-purple{background:rgba(120,80,160,0.08);}
+.min-arrow{font-size:18px;color:var(--muted);transition:all 0.2s;}
+.min-card:hover .min-arrow{color:var(--gold);transform:translate(3px,-3px);}
+.min-body{padding:0 28px 28px;}
+.min-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);margin-bottom:8px;}
+.min-desc{font-size:13.5px;color:var(--muted);line-height:1.6;}
+.min-tag{
+  display:inline-block;margin-top:14px;
+  font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(196,135,42,0.3);
+  padding:4px 10px;border-radius:20px;
+}
+
+/* ── GROUPS ──────────────────────────────────── */
+#groups{
+  background:var(--cream2);
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.groups-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.group-card{
+  background:#fff;border-radius:10px;padding:20px;
+  border:1px solid rgba(0,0,0,0.07);
+  transition:all 0.2s;
+}
+.group-card:hover{border-color:var(--gold);box-shadow:0 8px 20px rgba(196,135,42,0.1);}
+.gc-day{font-size:10px;font-weight:700;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.gc-name{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:4px;}
+.gc-detail{font-size:12px;color:var(--muted);}
+.groups-content .btn-primary{margin-top:28px;}
+
+/* ── PRAYER ──────────────────────────────────── */
+#prayer{
+  background:var(--navy);
+  text-align:center;
+  padding:90px 10%;
+}
+#prayer .section-eyebrow{display:block;margin-bottom:10px;}
+#prayer .section-h2{color:#fff;margin:0 auto 16px;max-width:600px;}
+#prayer .section-sub{color:rgba(255,255,255,0.55);margin:0 auto 40px;}
+.prayer-form{
+  max-width:560px;margin:0 auto;
+  display:flex;flex-direction:column;gap:14px;
+}
+.prayer-form input, .prayer-form textarea{
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:8px;
+  padding:14px 18px;
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  transition:border-color 0.2s;
+  resize:none;
+}
+.prayer-form input::placeholder, .prayer-form textarea::placeholder{color:rgba(255,255,255,0.3);}
+.prayer-form input:focus, .prayer-form textarea:focus{
+  outline:none;border-color:rgba(196,135,42,0.5);
+  background:rgba(255,255,255,0.1);
+}
+.prayer-form textarea{min-height:120px;}
+.prayer-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.privacy-note{font-size:12px;color:rgba(255,255,255,0.35);text-align:center;}
+.prayer-form .btn-primary{width:100%;justify-content:center;font-size:16px;padding:16px;}
+
+/* ── GIVE ────────────────────────────────────── */
+#give{
+  background:var(--cream);
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.give-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px;}
+.stat-card{
+  background:rgba(26,46,74,0.05);
+  border-radius:10px;padding:24px;
+  border:1px solid rgba(26,46,74,0.08);
+}
+.stat-num{font-family:'Playfair Display',serif;font-size:36px;color:var(--navy);line-height:1;}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px;font-weight:500;}
+.give-quote{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  border-radius:16px;padding:40px;color:#fff;
+  position:relative;overflow:hidden;
+}
+.give-quote::before{
+  content:'"';
+  position:absolute;top:-20px;right:20px;
+  font-family:'Playfair Display',serif;
+  font-size:180px;color:rgba(255,255,255,0.05);
+  line-height:1;
+}
+.give-quote blockquote{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-style:italic;
+  color:rgba(255,255,255,0.9);
+  line-height:1.6;
+  margin-bottom:16px;
+  position:relative;z-index:1;
+}
+.give-quote cite{font-size:12px;color:var(--gold);font-style:normal;letter-spacing:0.1em;}
+.give-btns{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+.btn-gold-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:2px solid var(--gold);color:var(--gold);
+  padding:14px 28px;border-radius:6px;
+  font-size:15px;font-weight:600;text-decoration:none;
+  transition:all 0.2s;background:transparent;
+}
+.btn-gold-outline:hover{background:var(--gold);color:#fff;}
+.btn-navy{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--navy);color:#fff;
+  padding:14px 28px;border-radius:6px;
+  font-size:15px;font-weight:500;text-decoration:none;
+  transition:all 0.2s;
+}
+.btn-navy:hover{background:var(--navy2);}
+
+/* ── VISIT ───────────────────────────────────── */
+#visit{
+  background:var(--navy3);
+  color:#fff;
+  text-align:center;
+  padding:80px 10%;
+}
+.visit-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  max-width:900px;margin:0 auto;
+  text-align:left;
+}
+.visit-item h4{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.visit-item p{font-size:15px;color:rgba(255,255,255,0.7);line-height:1.7;}
+.visit-item a{color:var(--sky2);text-decoration:none;}
+.visit-item a:hover{color:#fff;}
+.map-embed{
+  margin-top:48px;
+  border-radius:12px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  height:280px;
+  background:linear-gradient(160deg,var(--navy2),#0A1828);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:rgba(255,255,255,0.3);
+  position:relative;
+}
+.map-pin{font-size:32px;margin-bottom:8px;}
+.map-embed-inner{text-align:center;}
+.map-link{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:12px;color:var(--gold);text-decoration:none;
+  font-size:13px;font-weight:600;letter-spacing:0.06em;
+}
+
+/* ── FOOTER ──────────────────────────────────── */
+footer{
+  background:#080E18;
+  padding:60px 10% 36px;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-brand .nav-logo{margin-bottom:14px;display:inline-flex;}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.7;max-width:260px;}
+.footer-col h5{font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;margin-bottom:10px;transition:color 0.2s;}
+.footer-col a:hover{color:#fff;}
+.social-row{display:flex;gap:10px;margin-top:16px;}
+.social-btn{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;transition:all 0.2s;
+  text-decoration:none;color:#fff;
+}
+.social-btn:hover{background:rgba(196,135,42,0.3);border-color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding-top:24px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,0.25);}
+.demo-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(196,135,42,0.15);border:1px solid rgba(196,135,42,0.3);
+  color:var(--gold);font-size:11px;font-weight:600;letter-spacing:0.1em;
+  padding:5px 14px;border-radius:20px;
+}
+
+/* ── TOAST ───────────────────────────────────── */
+#toast{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:var(--navy);color:#fff;
+  padding:14px 22px;border-radius:10px;
+  border-left:4px solid var(--gold);
+  font-size:14px;font-weight:500;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+  transform:translateY(80px);opacity:0;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  pointer-events:none;max-width:320px;
+}
+#toast.show{transform:translateY(0);opacity:1;}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media(max-width:1024px){
+  #about,#groups,#give{grid-template-columns:1fr;}
+  .hero-times{display:none;}
+  .hero-content{padding:140px 6% 80px;}
+  section{padding:70px 6%;}
+  #nav{padding:0 24px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .sermons-grid{grid-template-columns:repeat(2,1fr);}
+  .ministries-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .visit-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .sermons-grid,.ministries-grid{grid-template-columns:1fr;}
+  .groups-cards{grid-template-columns:1fr;}
+  .give-stats{grid-template-columns:1fr 1fr;}
+  .prayer-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-h1{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOAST ── -->
+<div id="toast">🙏 Your prayer request has been submitted. We're praying with you.</div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-mark">⚓</div>
+    <span class="nav-logo-text">Mariners Church</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#sermons">Sermons</a>
+    <a href="#ministries">Ministries</a>
+    <a href="#groups">Groups</a>
+    <a href="#prayer">Prayer</a>
+    <a href="#give">Give</a>
+  </div>
+  <a href="#visit" class="nav-cta">Plan Your Visit</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+  </div>
+  <div class="hero-horizon"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      <span class="hero-eyebrow-text">Annapolis, Maryland · Est. 1997</span>
+    </div>
+    <h1 class="hero-h1">Follow Jesus.<br><em>Change the world.</em></h1>
+    <p class="hero-sub">A nondenominational church on the Chesapeake, rooted in faith and committed to the Annapolis community — and beyond.</p>
+    <div class="hero-btns">
+      <a href="#visit" class="btn-primary">Plan Your Visit ↗</a>
+      <a href="#sermons" class="btn-secondary">Watch Latest Sermon</a>
+    </div>
+  </div>
+  <!-- Service times float card -->
+  <div class="hero-times">
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.18em;color:rgba(255,255,255,0.3);text-transform:uppercase;text-align:center;margin-bottom:4px;">Service Times</div>
+    <div class="time-card">
+      <div class="time-day">Sunday</div>
+      <div class="time-hour">9:00 AM</div>
+      <div class="time-label">Contemporary Worship</div>
+    </div>
+    <div class="time-card">
+      <div class="time-day">Sunday</div>
+      <div class="time-hour">11:00 AM</div>
+      <div class="time-label">Traditional Service</div>
+    </div>
+    <div class="time-card" style="border-color:rgba(196,135,42,0.3);background:rgba(196,135,42,0.08);">
+      <div class="time-day" style="color:var(--gold2);">Wednesday</div>
+      <div class="time-hour">6:30 PM</div>
+      <div class="time-label">Midweek Prayer & Study</div>
+    </div>
+  </div>
+  <!-- Wave bottom -->
+  <svg class="hero-wave" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#F7F2E8"/>
+  </svg>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-img-wrap">
+    <div class="about-img">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;">
+        <div style="text-align:center;color:rgba(255,255,255,0.6);">
+          <div style="font-size:80px;opacity:0.4;">⚓</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;margin-top:12px;opacity:0.5;">1857 Ritchie Hwy<br>Annapolis, MD</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-num">27</div>
+      <div class="about-badge-label">Years Serving Annapolis</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-eyebrow">Our Story</div>
+    <div class="rule-gold"></div>
+    <h2 class="section-h2">Rooted in Annapolis.<br>Reaching the world.</h2>
+    <p class="about-p">Since 1997, Mariners Church has been a gathering place for people in the greater Annapolis area who want to grow in faith, connect with community, and make a difference in the world around them.</p>
+    <p class="about-p">We're nondenominational, which means we put Scripture first and keep the main thing the main thing — knowing Jesus and making Him known.</p>
+    <div class="about-pillars">
+      <div class="about-pillar">
+        <div class="pillar-icon ic-gold">📖</div>
+        <div class="pillar-text">
+          <h4>Scripture-Centered</h4>
+          <p>Every message is rooted in the Bible and practically applied to everyday life.</p>
+        </div>
+      </div>
+      <div class="about-pillar">
+        <div class="pillar-icon ic-blue">🤝</div>
+        <div class="pillar-text">
+          <h4>Community-Driven</h4>
+          <p>Real relationships happen in small groups, not just on Sunday morning.</p>
+        </div>
+      </div>
+      <div class="about-pillar">
+        <div class="pillar-icon ic-coral">🌊</div>
+        <div class="pillar-text">
+          <h4>Mission-Focused</h4>
+          <p>We invest locally and globally — because the Gospel is for everyone.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERMONS ── -->
+<section id="sermons">
+  <div class="section-eyebrow" style="color:var(--gold);">Messages</div>
+  <div class="rule-gold"></div>
+  <h2 class="section-h2" style="color:#fff;">This Week's Sermon</h2>
+  <p class="section-sub">Miss a Sunday? Every message is available to stream, share, and revisit any time.</p>
+
+  <div class="series-banner">
+    <div>
+      <div class="series-tag">Current Series</div>
+      <div class="series-title">Anchored — Finding Stability in an Uncertain World</div>
+      <div class="series-sub">Week 4 of 6 &nbsp;·&nbsp; Pastor David Harrison &nbsp;·&nbsp; Feb 23, 2025</div>
+    </div>
+    <a href="#" class="series-cta" onclick="return false;">Watch Now ▶</a>
+  </div>
+
+  <div class="sermons-grid">
+    <div class="sermon-card">
+      <div class="sermon-thumb s1">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="sermon-body">
+        <div class="sermon-series">Anchored · Week 3</div>
+        <div class="sermon-title">The Peace That Passes Understanding</div>
+        <div class="sermon-meta">Feb 16 &nbsp;·&nbsp; 38 min</div>
+      </div>
+    </div>
+    <div class="sermon-card">
+      <div class="sermon-thumb s2">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="sermon-body">
+        <div class="sermon-series">Anchored · Week 2</div>
+        <div class="sermon-title">When the Storm Won't Quit</div>
+        <div class="sermon-meta">Feb 9 &nbsp;·&nbsp; 41 min</div>
+      </div>
+    </div>
+    <div class="sermon-card">
+      <div class="sermon-thumb s3">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="sermon-body">
+        <div class="sermon-series">Anchored · Week 1</div>
+        <div class="sermon-title">Drop the Anchor</div>
+        <div class="sermon-meta">Feb 2 &nbsp;·&nbsp; 35 min</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:32px;">
+    <a href="#" class="btn-secondary" onclick="return false;" style="display:inline-flex;">Browse All Messages →</a>
+  </div>
+</section>
+
+<!-- ── MINISTRIES ── -->
+<section id="ministries">
+  <div class="section-eyebrow">Get Involved</div>
+  <div class="rule-gold"></div>
+  <h2 class="section-h2">There's a place for <em>you</em> here.</h2>
+  <p class="section-sub">Whether you're new to faith or have followed Jesus for years, there's a ministry for every season of life.</p>
+  <div class="ministries-grid">
+    <div class="min-card">
+      <div class="min-card-header">
+        <div class="min-icon ic-gold">👶</div>
+        <div class="min-arrow">↗</div>
+      </div>
+      <div class="min-body">
+        <div class="min-title">Mariners Kids</div>
+        <div class="min-desc">A safe, fun, Bible-centered environment for children birth through 5th grade. Your kids will love it here.</div>
+        <div class="min-tag">Ages 0–12</div>
+      </div>
+    </div>
+    <div class="min-card">
+      <div class="min-card-header">
+        <div class="min-icon ic-coral">⚡</div>
+        <div class="min-arrow">↗</div>
+      </div>
+      <div class="min-body">
+        <div class="min-title">Student Ministry</div>
+        <div class="min-desc">Middle and high school students connecting with each other and with Jesus through weekly gatherings and events.</div>
+        <div class="min-tag">Grades 6–12</div>
+      </div>
+    </div>
+    <div class="min-card">
+      <div class="min-card-header">
+        <div class="min-icon ic-blue">👥</div>
+        <div class="min-arrow">↗</div>
+      </div>
+      <div class="min-body">
+        <div class="min-title">Growth Groups</div>
+        <div class="min-desc">Small groups that meet weekly in homes across Annapolis — the best way to make real friends at Mariners.</div>
+        <div class="min-tag">All Ages</div>
+      </div>
+    </div>
+    <div class="min-card">
+      <div class="min-card-header">
+        <div class="min-icon ic-sky">🎵</div>
+        <div class="min-arrow">↗</div>
+      </div>
+      <div class="min-body">
+        <div class="min-title">Worship Team</div>
+        <div class="min-desc">Musicians, singers, and production volunteers who create the worship experience every Sunday.</div>
+        <div class="min-tag">Auditioned</div>
+      </div>
+    </div>
+    <div class="min-card">
+      <div class="min-card-header">
+        <div class="min-icon ic-green">🌍</div>
+        <div class="min-arrow">↗</div>
+      </div>
+      <div class="min-body">
+        <div class="min-title">Outreach & Missions</div>
+        <div class="min-desc">Local community service and global mission trips that put faith into action in tangible ways.</div>
+        <div class="min-tag">Local & Global</div>
+      </div>
+    </div>
+    <div class="min-card">
+      <div class="min-card-header">
+        <div class="min-icon ic-purple">🙋</div>
+        <div class="min-arrow">↗</div>
+      </div>
+      <div class="min-body">
+        <div class="min-title">Volunteer Teams</div>
+        <div class="min-desc">Greeters, parking, café, setup — dozens of ways to serve that make Sundays happen for everyone.</div>
+        <div class="min-tag">Open to All</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GROUPS ── -->
+<section id="groups">
+  <div class="groups-content">
+    <div class="section-eyebrow">Small Groups</div>
+    <div class="rule-gold"></div>
+    <h2 class="section-h2">Find your people.</h2>
+    <p class="section-sub" style="margin-bottom:24px;">Growth Groups meet weekly in homes across Annapolis. There's a group for every neighborhood, schedule, and season of life.</p>
+    <p style="font-size:15px;color:var(--muted);line-height:1.7;">Groups are the best part of Mariners. Sunday mornings introduce you to the community — groups are where you actually belong to it.</p>
+    <a href="#" class="btn-primary" onclick="return false;" style="margin-top:28px;display:inline-flex;">Find a Group Near You →</a>
+  </div>
+  <div>
+    <div class="groups-cards">
+      <div class="group-card">
+        <div class="gc-day">Monday Evenings</div>
+        <div class="gc-name">Young Couples</div>
+        <div class="gc-detail">Edgewater · 7:00 PM</div>
+      </div>
+      <div class="group-card">
+        <div class="gc-day">Tuesday Evenings</div>
+        <div class="gc-name">Men's Bible Study</div>
+        <div class="gc-detail">Arnold · 6:30 PM</div>
+      </div>
+      <div class="group-card">
+        <div class="gc-day">Wednesday Mornings</div>
+        <div class="gc-name">Women's Study</div>
+        <div class="gc-detail">Severna Park · 9:30 AM</div>
+      </div>
+      <div class="group-card">
+        <div class="gc-day">Thursday Evenings</div>
+        <div class="gc-name">Young Adults</div>
+        <div class="gc-detail">Annapolis · 7:00 PM</div>
+      </div>
+      <div class="group-card">
+        <div class="gc-day">Friday Evenings</div>
+        <div class="gc-name">Couples' Community</div>
+        <div class="gc-detail">Crofton · 6:30 PM</div>
+      </div>
+      <div class="group-card" style="border:2px dashed rgba(196,135,42,0.3);background:rgba(196,135,42,0.04);cursor:pointer;" onclick="alert('Connect card submitted! We\'ll find a group for you.')">
+        <div class="gc-day" style="color:var(--gold);">Not sure yet?</div>
+        <div class="gc-name">Let us match you</div>
+        <div class="gc-detail" style="color:var(--gold);">Tell us about yourself →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRAYER ── -->
+<section id="prayer">
+  <span class="section-eyebrow">Prayer</span>
+  <h2 class="section-h2">We believe in the<br><em style="color:var(--sky2);">power of prayer.</em></h2>
+  <p class="section-sub">Share your request with us. Our prayer team prays over every submission, and your privacy is always protected.</p>
+  <form class="prayer-form" onsubmit="submitPrayer(event)">
+    <div class="prayer-row">
+      <input type="text" placeholder="Your first name" required/>
+      <input type="email" placeholder="Email (optional)"/>
+    </div>
+    <textarea placeholder="Share your prayer request here..." required></textarea>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+      <input type="checkbox" style="width:16px;height:16px;accent-color:var(--gold);"/>
+      <span style="font-size:13px;color:rgba(255,255,255,0.5);">Share this request with the community prayer wall</span>
+    </label>
+    <button type="submit" class="btn-primary">Submit Prayer Request 🙏</button>
+    <p class="privacy-note">Your request is private by default. We take privacy seriously.</p>
+  </form>
+</section>
+
+<!-- ── GIVE ── -->
+<section id="give">
+  <div>
+    <div class="section-eyebrow">Generosity</div>
+    <div class="rule-gold"></div>
+    <h2 class="section-h2">Give toward<br>something that matters.</h2>
+    <p class="section-sub" style="margin-bottom:8px;">Every dollar given to Mariners Church goes toward local ministry, global missions, and caring for families in the Annapolis community.</p>
+    <div class="give-stats">
+      <div class="stat-card">
+        <div class="stat-num">$0</div>
+        <div class="stat-label">Required to join or serve</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Of tithes go to ministry</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Mission partners globally</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">27</div>
+        <div class="stat-label">Years serving Annapolis</div>
+      </div>
+    </div>
+    <div class="give-btns">
+      <a href="https://pushpay.com" target="_blank" class="btn-primary" style="justify-content:center;">Give Online via Pushpay ↗</a>
+      <a href="#visit" class="btn-gold-outline">Give In Person</a>
+    </div>
+  </div>
+  <div class="give-quote">
+    <blockquote>"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver."</blockquote>
+    <cite>2 CORINTHIANS 9:7</cite>
+  </div>
+</section>
+
+<!-- ── VISIT ── -->
+<section id="visit" style="background:var(--navy);padding:80px 10%;">
+  <div style="text-align:center;margin-bottom:48px;">
+    <div class="section-eyebrow" style="color:var(--gold);">We'd Love to Meet You</div>
+    <div class="rule-gold" style="margin:12px auto 0;"></div>
+    <h2 class="section-h2" style="color:#fff;margin-top:16px;">Plan Your Visit</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.55);margin:0 auto;">First time? Here's everything you need to know before you walk through the door.</p>
+  </div>
+  <div class="visit-grid">
+    <div class="visit-item">
+      <h4>📍 Location</h4>
+      <p>1857 Ritchie Hwy<br>Annapolis, MD 21409<br><br><a href="https://maps.google.com/?q=1857+Ritchie+Hwy+Annapolis+MD" target="_blank">Open in Maps ↗</a></p>
+    </div>
+    <div class="visit-item">
+      <h4>🕐 Service Times</h4>
+      <p>Sunday 9:00 AM<br>Sunday 11:00 AM<br>Wednesday 6:30 PM<br><br><span style="color:rgba(255,255,255,0.4);font-size:13px;">Kids ministry at all services</span></p>
+    </div>
+    <div class="visit-item">
+      <h4>📞 Contact Us</h4>
+      <p><a href="tel:4107576064">(410) 757-6064</a><br><a href="mailto:info@marinerschurch.com">info@marinerschurch.com</a><br><br><span style="color:rgba(255,255,255,0.4);font-size:13px;">Office hours: Mon–Fri 9AM–4PM</span></p>
+    </div>
+  </div>
+  <div class="map-embed">
+    <div class="map-embed-inner">
+      <div class="map-pin">📍</div>
+      <p>1857 Ritchie Hwy, Annapolis, MD 21409</p>
+      <a href="https://maps.google.com/?q=1857+Ritchie+Hwy+Annapolis+MD" target="_blank" class="map-link">Open in Google Maps ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-mark">⚓</div>
+        <span class="nav-logo-text">Mariners Church</span>
+      </a>
+      <p>A nondenominational church in Annapolis, Maryland, committed to helping people follow Jesus and fearlessly change the world.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn" onclick="return false;">f</a>
+        <a href="#" class="social-btn" onclick="return false;">𝕏</a>
+        <a href="#" class="social-btn" onclick="return false;">▶</a>
+        <a href="#" class="social-btn" onclick="return false;">📷</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <a href="#about">About Us</a>
+      <a href="#sermons">Sermons</a>
+      <a href="#ministries">Ministries</a>
+      <a href="#groups">Growth Groups</a>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <a href="#prayer">Prayer Requests</a>
+      <a href="#give">Give</a>
+      <a href="#visit">Visit</a>
+      <a href="#" onclick="return false;">Volunteer</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="tel:4107576064">(410) 757-6064</a>
+      <a href="mailto:info@marinerschurch.com">info@marinerschurch.com</a>
+      <a href="https://maps.google.com/?q=1857+Ritchie+Hwy+Annapolis+MD" target="_blank">1857 Ritchie Hwy, Annapolis MD</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Mariners Church · Annapolis, Maryland</p>
+    <div class="demo-badge">✦ Demo built by Patrick Knickerbocker</div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Prayer form
+function submitPrayer(e){
+  e.preventDefault();
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 4000);
+  e.target.reset();
+}
+
+// Mobile menu toggle (simple)
+function toggleMenu(){
+  const links = document.querySelector('.nav-links');
+  if(links.style.display==='flex'){
+    links.style.display='none';
+  } else {
+    links.style.cssText='display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:rgba(15,30,51,0.98);padding:24px;gap:20px;border-bottom:1px solid rgba(255,255,255,0.08);';
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.style.display='none'));
+  }
+}
+
+// Smooth reveal on scroll
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.min-card,.sermon-card,.group-card,.about-pillar,.stat-card').forEach(el=>{
+  el.style.cssText+='opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease;';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
